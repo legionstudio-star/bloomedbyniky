@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0a09">
+<title>Panel · Bloomed by Niky</title>
+<link rel="icon" href="../img/marca/logo-perfil.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Pinyon+Script&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+
+<!-- ENTRADA -->
+<section class="entry" id="entry">
+  <div class="entry-glow" aria-hidden="true"></div>
+  <div class="entry-card">
+    <img class="entry-logo" src="../img/marca/logo-perfil.webp" alt="Bloomed by Niky">
+    <p class="eyebrow">Panel de la tienda</p>
+    <h1 class="entry-title">Bloomed <span>by Niky</span></h1>
+
+    <div id="stepPerfil">
+      <p class="entry-sub">¿Quién entra?</p>
+      <div class="profiles" id="profiles"><p class="muted">Cargando…</p></div>
+    </div>
+
+    <form id="stepPin" hidden autocomplete="off">
+      <p class="entry-sub">Hola, <b id="pinName"></b>. Escribe tu PIN.</p>
+      <div class="pin-dots" id="pinDots"></div>
+      <input class="pin-input" id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" aria-label="PIN" autocomplete="current-password">
+      <button class="btn-gold wide" type="submit">Entrar</button>
+      <button class="link" type="button" id="otroPerfil">Cambiar de perfil</button>
+    </form>
+
+    <form id="stepNuevo" hidden autocomplete="off">
+      <p class="entry-sub"><b>Crea tu PIN personal.</b><br>Es solo tuyo: con él vas a entrar de ahora en adelante.</p>
+      <label class="fld"><span>PIN nuevo (4 a 8 números)</span><input id="pinNuevo" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="new-password"></label>
+      <label class="fld"><span>Repítelo</span><input id="pinNuevo2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="new-password"></label>
+      <button class="btn-gold wide" type="submit">Guardar mi PIN</button>
+    </form>
+
+    <p class="entry-msg" id="entryMsg" role="alert"></p>
+  </div>
+</section>
+
+<!-- BIENVENIDA -->
+<section class="welcome" id="welcome" hidden>
+  <div class="welcome-petals" id="petals" aria-hidden="true"></div>
+  <div class="welcome-card">
+    <img class="welcome-logo" src="../img/marca/logo-perfil.webp" alt="">
+    <p class="eyebrow">Tu nuevo panel</p>
+    <h2 class="welcome-title">Bienvenida, <span id="welcomeName">Niky</span></h2>
+    <p class="welcome-script">esto apenas comienza</p>
+    <p class="welcome-text">Desde aquí controlas toda tu tienda. Cada prenda que subas, cada precio y cada pedido pasan por tus manos. Este es el lugar donde Bloomed va a crecer, una prenda a la vez.</p>
+    <ul class="welcome-list">
+      <li><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><div><b>Sube tus prendas</b><span>Fotos, precio, tallas y colores. Aparecen en tu página al instante.</span></div></li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><div><b>Sigue cada pedido</b><span>Todo lo que te piden por WhatsApp queda guardado aquí.</span></div></li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 19V9m6 10V5m6 14v-7m4 7H3"/></svg><div><b>Mira cómo creces</b><span>Ventas del mes, pedidos pendientes e inventario de un vistazo.</span></div></li>
+    </ul>
+    <p class="welcome-verse">“Encomienda al Señor tus obras, y tus pensamientos serán afirmados.” <span>Proverbios 16:3</span></p>
+    <button class="btn-gold wide" id="welcomeGo">Empezar</button>
+  </div>
+</section>
+
+<!-- PANEL -->
+<div class="app" id="app" hidden>
+  <aside class="side" id="side">
+    <div class="side-brand"><img src="../img/marca/logo-perfil.webp" alt=""><div><b>Bloomed</b><span>by Niky</span></div></div>
+    <nav class="side-nav" id="nav"></nav>
+    <div class="side-foot">
+      <a class="side-link" href="../" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Ver mi página</a>
+      <button class="side-link" id="salir"><svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg>Cerrar sesión</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div><p class="eyebrow" id="topEyebrow"></p><h1 id="topTitle"></h1></div>
+      <div class="top-right"><span class="sync" id="sync"></span><a class="top-store" href="../" target="_blank" rel="noopener" aria-label="Ver mi página"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+    </header>
+    <div class="view" id="view"></div>
+  </main>
+
+  <nav class="tabbar" id="tabbar"></nav>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="modal" hidden><div class="modal-card" id="modalCard"></div></div>
+
+<script src="../data.js?v=16"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>

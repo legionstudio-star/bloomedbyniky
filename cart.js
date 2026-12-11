@@ -20,7 +20,8 @@
           '<p class="bl-meta"><i style="background:' + p.swatch + '"></i>' + BN.cname(p) + "</p>" +
           '<div class="bl-ctrl">' +
             '<label class="sel"><span>' + t("cart.size") + '</span><select aria-label="' + t("cart.size") + '">' +
-              C.sizes.map(function (s) { return "<option" + (s === l.size ? " selected" : "") + ">" + s + "</option>"; }).join("") + "</select></label>" +
+              (p.tallas && p.tallas.length ? p.tallas.filter(function (x) { return x.stock === null || x.stock === undefined || x.stock === "" || Number(x.stock) > 0 || x.talla === l.size; }).map(function (x) { return x.talla; }) : C.sizes)
+                .map(function (s) { return "<option" + (s === l.size ? " selected" : "") + ">" + s + "</option>"; }).join("") + "</select></label>" +
             '<div class="qty"><button data-a="-" aria-label="-">−</button><span>' + l.qty + '</span><button data-a="+" aria-label="+">+</button></div>' +
           "</div></div>" +
         '<div class="bl-right"><b>' + BN.money(p.price * l.qty) + "</b>" + (l.qty > 1 ? "<small>" + BN.money(p.price) + " c/u</small>" : "") +
@@ -79,6 +80,12 @@
     lastUrl = BN.WA + "?text=" + encodeURIComponent(message());
     $$("#steps li")[2].classList.add("on");
     openWA(lastUrl);
+    if (window.BL_RPC) try {
+      window.BL_RPC("bl_pedido", { p_ref: orderNo, p_cliente: $("#fName").value.trim(), p_ciudad: $("#fCity").value.trim(), p_pais: $("#fCountry").value.trim(),
+        p_notas: $("#fNotes").value.trim(), p_regalo: $("#fGift").checked ? ($("#fGiftMsg").value.trim() || "Sí") : "",
+        p_items: BN.cart().map(function (l) { var p = BN.product(l.id); return { id: l.id, nombre: BN.pname(p), color: BN.cname(p), talla: l.size, qty: l.qty, precio: p.price }; }),
+        p_total: BN.total(), p_moneda: C.currency, p_idioma: BN.lang }, 8000, true).catch(function () {});
+    } catch (e) {}
     $("#thanksOrder").textContent = t("thanks.order") + " " + orderNo;
     showThanks();
     BN.clearCart();

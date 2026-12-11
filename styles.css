@@ -611,3 +611,9 @@ body.turning .hanger { transition: opacity .7s, filter .7s; }
 .rack { margin-top: 64px; }
 .rail { left: max(3%, calc(50% - 500px)); right: max(3%, calc(50% - 500px)); }
 .rack-info { margin-top: 26px; }
+
+/* 10-dic: datos del panel (precio anterior, agotado) */
+.pc-old, .pp-old { color: var(--ink3); font-size: .78em; margin-right: 4px; }
+.pc-badge.out { background: rgba(120, 30, 30, .8); color: #f6dede; }
+.size.off { opacity: .32; text-decoration: line-through; cursor: not-allowed; }
+#ppAdd:disabled, #ppBuy:disabled { opacity: .45; cursor: not-allowed; }
