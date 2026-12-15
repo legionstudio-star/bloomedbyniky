@@ -30,6 +30,8 @@
     if (done) return; done = true; aplicar(d);
     (function load(i) { if (i >= next.length) return; var s = document.createElement("script"); s.src = next[i]; s.onload = function () { load(i + 1); }; document.body.appendChild(s); })(0);
   }
+  // ?local=1 usa solo data.js (para revisar cambios antes de subirlos al panel)
+  if (/[?&]local=1/.test(location.search)) { seguir(null); return; }
   var cache = null; try { cache = JSON.parse(localStorage.getItem("bn-cat") || "null"); } catch (e) {}
   window.BL_RPC("bl_catalogo", {}, 3500).then(function (d) {
     if (d && d.productos) { try { localStorage.setItem("bn-cat", JSON.stringify(d)); } catch (e) {} seguir(d); }

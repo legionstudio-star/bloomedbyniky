@@ -143,7 +143,6 @@
   function renderGrid() {
     var g = $("#grid"); g.innerHTML = "";
     P.forEach(function (p, i) {
-      var model = p.ella || p.el, sib = P.filter(function (q) { return q.line === p.line; });
       var c = document.createElement("article");
       c.className = "pcard rv" + (i === 0 ? " feature" : "") + (filter !== "all" && p.type !== filter ? " hide" : "");
       c.style.transitionDelay = (i % 3) * 90 + "ms";
@@ -153,9 +152,8 @@
           '<img class="pc-garment" src="' + p.img + '" alt="' + BN.pname(p) + " " + BN.cname(p) + '" loading="lazy">' +
           '<span class="pc-quick">' + t("hero.view") + "</span>" +
         "</div>" +
-        '<div class="pc-body"><div><h3>' + BN.pname(p) + "</h3><p>" + BN.cname(p) + (sib.length > 1 ? " · " + sib.length + " " + t("col.colors") : "") + "</p></div>" +
-          '<span class="pc-price">' + precioHTML(p, "pc") + "</span></div>" +
-        '<div class="pc-dots">' + sib.map(function (q) { return '<i class="' + (q.id === p.id ? "on" : "") + '" style="background:' + q.swatch + '"></i>'; }).join("") + "</div>";
+        '<div class="pc-body"><div><h3>' + BN.pname(p) + "</h3><p>" + BN.cname(p) + "</p></div>" +
+          '<span class="pc-price">' + precioHTML(p, "pc") + "</span></div>";
       c.addEventListener("click", function () { openProduct(p.id); });
       g.appendChild(c);
     });
@@ -169,16 +167,17 @@
   /* ---------- lookbook ---------- */
   function renderLook() {
     var tr = $("#lookTrack"); tr.innerHTML = "";
-    P.forEach(function (p) {
-      [["ella", "look.her"], ["el", "look.him"]].forEach(function (v) {
-        if (!p[v[0]]) return;
-        var a = document.createElement("figure"); a.className = "look rv";
-        a.innerHTML = '<img src="' + p[v[0]] + '" alt="" loading="lazy"><figcaption><span>' + t(v[1]) + " · " + BN.cname(p) + "</span><b>" + BN.pname(p) + "</b>" +
-          '<button class="look-btn">' + t("look.shop") + ' <svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></button></figcaption>';
-        a.addEventListener("click", function () { openProduct(p.id, v[0]); });
-        tr.appendChild(a);
-      });
+    var list = window.LOOKBOOK && window.LOOKBOOK.length ? window.LOOKBOOK.slice() : [];
+    if (!list.length) P.forEach(function (p) { ["ella", "el"].forEach(function (v) { if (p[v]) list.push({ img: p[v], prod: p.id }); }); });
+    list.forEach(function (it) {
+      var p = BN.product(it.prod) || P[0]; if (!p) return;
+      var a = document.createElement("figure"); a.className = "look rv";
+      a.innerHTML = '<img src="' + it.img + '" alt="' + BN.pname(p) + '" loading="lazy"><figcaption><span>' + BN.cname(p) + "</span><b>" + BN.pname(p) + "</b>" +
+        '<button class="look-btn">' + t("look.shop") + ' <svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></button></figcaption>';
+      a.addEventListener("click", function () { openProduct(p.id); });
+      tr.appendChild(a);
     });
+    $("#lookbook").hidden = !list.length;
     BN.reveal(tr);
   }
 
@@ -187,7 +186,7 @@
     var s = BN.season, k = "season." + s.id + ".";
     $("#temporada").dataset.season = s.id;
     $("#seasonImg").src = s.img;
-    $("#seasonEyebrow").textContent = t(k + "eyebrow"); $("#seasonTitle").textContent = t(k + "title");
+    $("#seasonEyebrow").textContent = t(k + "eyebrow"); BN.rich($("#seasonTitle"), t(k + "title"));
     $("#seasonText").textContent = t(k + "text"); $("#seasonCta").textContent = t(k + "cta");
   }
 
@@ -199,11 +198,12 @@
     if (!keepSize) size = null;
     cur = p; view = startView || (keepSize ? view : "garment");
     var views = [["garment", p.img, t("pp.garment")]];
+    if (p.frente) views.push(["frente", p.frente, t("pp.front")]);
     if (p.ella) views.push(["ella", p.ella, t("pp.her")]);
     if (p.el) views.push(["el", p.el, t("pp.him")]);
     if (!views.some(function (v) { return v[0] === view; })) view = "garment";
     $("#ppStage").innerHTML = views.map(function (v) {
-      return '<img class="' + (v[0] === "garment" ? "garment" : "") + (v[0] === view ? " on" : "") + '" data-v="' + v[0] + '" src="' + v[1] + '" alt="' + BN.pname(p) + " · " + v[2] + '">';
+      return '<img class="' + (v[0] === "garment" || v[0] === "frente" ? "garment" : "") + (v[0] === view ? " on" : "") + '" data-v="' + v[0] + '" src="' + v[1] + '" alt="' + BN.pname(p) + " · " + v[2] + '">';
     }).join("");
     function setView(v) {
       view = v;

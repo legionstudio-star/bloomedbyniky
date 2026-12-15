@@ -1,7 +1,7 @@
 /* Bloomed by Niky · datos editables de la tienda
    - Para cambiar el WhatsApp, el Instagram o el TikTok: CONFIG.
    - Para agregar una prenda: copia un objeto de PRODUCTS y cambia sus datos.
-   - Precios en dólares (USD). Fotos temporales: reemplazar por las reales. */
+   - Precios en dólares (USD). Fotos reales en img/real. */
 
 window.CONFIG = {
   brand: "Bloomed by Niky",
@@ -13,43 +13,49 @@ window.CONFIG = {
 };
 
 /* Cada prenda: id, colección, nombre por idioma, precio, color (nombre + muestra),
-   foto en percha (img), fotos en modelo (ella / el) y la frase. */
+   foto en percha (img = espalda), foto de frente (frente) y fotos en modelo (ella / el).
+   Fotos REALES del 12-dic-2026 (material/real-12dic). */
 window.PRODUCTS = [
   {
     id: "notluck-black", line: "notluck", type: "hoodie", price: 80, badge: "limited",
-    color: { es: "Negro", en: "Black", pt: "Preto" }, swatch: "#2b2a29",
-    img: "img/prendas/hoodie-black.webp", ella: "img/modelo/ella-black.webp", el: "img/modelo/el-black.webp",
+    color: { es: "Negro", en: "Black", pt: "Preto" }, swatch: "#26252c",
+    img: "img/real/percha-black.webp", frente: "img/real/hoodie-black-front.webp", ella: "img/real/modelo-black-01.webp", el: "",
   },
   {
-    id: "notluck-navy", line: "notluck", type: "hoodie", price: 80, badge: "limited",
-    color: { es: "Azul noche", en: "Navy", pt: "Azul-marinho" }, swatch: "#2a3550",
-    img: "img/prendas/hoodie-navy.webp", ella: "img/modelo/ella-navy.webp", el: "img/modelo/el-navy.webp",
+    id: "notluck-lightblue", line: "notluck", type: "hoodie", price: 80, badge: "limited",
+    color: { es: "Azul claro", en: "Light Blue", pt: "Azul-claro" }, swatch: "#455b84",
+    img: "img/real/percha-blue.webp", frente: "img/real/hoodie-blue-front.webp", ella: "", el: "",
   },
   {
-    id: "notluck-brown", line: "notluck", type: "hoodie", price: 80, badge: "limited",
-    color: { es: "Chocolate", en: "Chocolate", pt: "Chocolate" }, swatch: "#4a362b",
-    img: "img/prendas/hoodie-brown.webp", ella: "img/modelo/ella-brown.webp", el: "img/modelo/el-brown.webp",
+    id: "notluck-coffee", line: "notluck", type: "hoodie", price: 80, badge: "limited",
+    color: { es: "Café", en: "Coffee Brown", pt: "Café" }, swatch: "#8d7850",
+    img: "img/real/percha-coffee.webp", frente: "img/real/hoodie-coffee-front.webp", ella: "", el: "",
   },
   {
-    id: "notluck-cream", line: "notluck", type: "hoodie", price: 80, badge: "new",
-    color: { es: "Crema", en: "Cream", pt: "Creme" }, swatch: "#ddd5c4",
-    img: "img/prendas/hoodie-cream.webp", ella: "img/modelo/ella-cream.webp", el: "img/modelo/el-cream.webp",
+    id: "notluck-green", line: "notluck", type: "hoodie", price: 80, badge: "limited",
+    color: { es: "Verde oscuro", en: "Dark Green", pt: "Verde-escuro" }, swatch: "#548374",
+    img: "img/real/percha-green.webp", frente: "img/real/hoodie-green-front.webp", ella: "", el: "",
   },
   {
-    id: "purpose-white", line: "purpose", type: "tee", price: 45, badge: "new",
-    color: { es: "Blanco", en: "White", pt: "Branco" }, swatch: "#f1ede4",
-    img: "img/prendas/tee-white.webp", ella: "img/modelo/ella-tee.webp", el: "img/modelo/el-tee.webp",
+    id: "notluck-pink", line: "notluck", type: "hoodie", price: 80, badge: "limited",
+    color: { es: "Rosado", en: "Pink", pt: "Rosa" }, swatch: "#e35f77",
+    img: "img/real/percha-pink.webp", frente: "img/real/hoodie-pink-front.webp", ella: "", el: "",
   },
 ];
+
+/* Lookbook: fotos reales de la modelo (12-dic). prod = prenda que se abre al tocarla. */
+window.LOOKBOOK = [1, 2, 3, 10, 4, 7, 9, 5, 6, 8].map(function (n) {
+  return { img: "img/real/modelo-black-" + (n < 10 ? "0" : "") + n + ".webp", prod: "notluck-black" };
+});
 
 window.LINES = {
   notluck: {
     name: { es: "Hoodie It's Not Luck", en: "It's Not Luck Hoodie", pt: "Moletom It's Not Luck" },
     phrase: "It's not luck, it's God.",
     desc: {
-      es: "Algodón pesado con lavado vintage, corte oversize unisex y la frase estampada en relieve en la espalda.",
-      en: "Heavyweight cotton with a vintage wash, unisex oversized fit and a puff-print phrase across the back.",
-      pt: "Algodão pesado com lavagem vintage, modelagem oversized unissex e a frase em relevo nas costas.",
+      es: "100 % algodón pesado de 400 GSM, con lavado vintage y corte oversize unisex. La frase en la espalda y el monograma BN en el pecho.",
+      en: "100% heavyweight cotton, 400 GSM, with a vintage wash and a unisex oversized fit. The phrase across the back, the BN monogram on the chest.",
+      pt: "100% algodão pesado de 400 GSM, com lavagem vintage e modelagem oversized unissex. A frase nas costas e o monograma BN no peito.",
     },
   },
   purpose: {

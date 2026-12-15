@@ -5,7 +5,10 @@
   var BN = (window.BN = {});
   var $ = (BN.$ = function (s, r) { return (r || document).querySelector(s); });
   var $$ = (BN.$$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); });
-  BN.WA = "https://wa.me/" + C.whatsapp;
+  // WhatsApp siempre con código de país: si guardaron 10 dígitos (EE. UU.), se antepone el 1
+  var waNum = String(C.whatsapp || "").replace(/\D/g, ""); if (waNum.length === 10) waNum = "1" + waNum;
+  C.whatsapp = waNum;
+  BN.WA = "https://wa.me/" + waNum;
   BN.IG = "https://www.instagram.com/" + C.instagram + "/";
   BN.TT = "https://www.tiktok.com/@" + C.tiktok;
 
@@ -22,9 +25,15 @@
   var listeners = [];
   BN.onLang = function (fn) { listeners.push(fn); };
   BN.setLang = function (l) { BN.lang = l; localStorage.setItem("bn-lang", l); BN.applyLang(); };
+  /* texto con *cursiva*: lo que va entre asteriscos sale en itálica */
+  BN.rich = function (el, txt) {
+    txt = String(txt == null ? "" : txt);
+    if (txt.indexOf("*") < 0) { el.textContent = txt; return; }
+    el.innerHTML = txt.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  };
   BN.applyLang = function () {
     document.documentElement.lang = BN.lang;
-    $$("[data-i18n]").forEach(function (el) { el.textContent = BN.t(el.dataset.i18n); });
+    $$("[data-i18n]").forEach(function (el) { BN.rich(el, BN.t(el.dataset.i18n)); });
     $$("[data-i18n-ph]").forEach(function (el) { el.placeholder = BN.t(el.dataset.i18nPh); });
     var lb = $("#langLabel"); if (lb) lb.textContent = BN.lang.toUpperCase();
     $$("#langMenu button").forEach(function (b) { b.classList.toggle("on", b.dataset.lang === BN.lang); });

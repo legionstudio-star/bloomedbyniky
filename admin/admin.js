@@ -336,13 +336,13 @@ function editorPrenda(v, id) {
   const orig = nueva ? null : D.productos.find(p => p.id === id);
   if (!nueva && !orig) { sub = null; return vPrendas(v); }
   const sizes = D.config.sizes || ["S", "M", "L", "XL"];
-  const p = orig ? JSON.parse(JSON.stringify(orig)) : { id: "", line: (D.lineas[0] || {}).id, price: "", compare: null, badge: "new", color: { es: "", en: "", pt: "" }, swatch: "#2b2a29", img: "", ella: "", el: "", estado: "activo", destacado: false, orden: D.productos.length, tallas: sizes.map(t => ({ talla: t, sku: "", stock: null })) };
+  const p = orig ? JSON.parse(JSON.stringify(orig)) : { id: "", line: (D.lineas[0] || {}).id, price: "", compare: null, badge: "new", color: { es: "", en: "", pt: "" }, swatch: "#2b2a29", img: "", frente: "", ella: "", el: "", estado: "activo", destacado: false, orden: D.productos.length, tallas: sizes.map(t => ({ talla: t, sku: "", stock: null })) };
   titulo(nueva ? "Agregar al catálogo" : "Editar prenda", nueva ? "Nueva prenda" : nombrePrenda(p) + " · " + colorDe(p));
   const slot = (k, t, contain) => `<div class="slot"><div class="slot-box" data-slot="${k}">${p[k] ? `<img class="${contain ? "contain" : ""}" src="${esc(foto(p[k]))}" alt="">` : `<div class="ph">${ICON.cam}<span>Subir foto</span></div>`}</div>${p[k] ? `<button class="rm" data-rm="${k}" aria-label="Quitar foto">${ICON.x}</button>` : ""}<b>${t}</b></div>`;
   v.innerHTML = `
     <div class="editor-head"><button class="btn-line sm" id="volver">${ICON.back}Volver</button><span class="grow"></span>${nueva ? "" : `<button class="btn-line sm" id="duplicar">${ICON.copy}Duplicar para otro color</button>`}</div>
     <div class="card"><h3>Fotos</h3>
-      <div class="photos">${slot("img", "Prenda sola", true)}${slot("ella", "En modelo mujer")}${slot("el", "En modelo hombre")}</div>
+      <div class="photos">${slot("img", "Prenda (espalda)", true)}${slot("frente", "Frente", true)}${slot("ella", "En modelo mujer")}${slot("el", "En modelo hombre")}</div>
       <p class="muted" style="font-size:12.5px;margin-top:12px">La foto de la prenda sola se ve mejor con fondo liso o transparente. Las de modelo son las que salen con los botones Mujer y Hombre.</p>
       <input type="file" accept="image/*" id="file" hidden></div>
     <div class="card"><h3>Datos</h3><div class="form">
@@ -381,7 +381,7 @@ function editorPrenda(v, id) {
   $$("[data-rm]").forEach(b => b.onclick = () => { p[b.dataset.rm] = ""; repintarFotos(); });
   const repintarFotos = () => {
     const keep = leer(); Object.assign(p, keep);
-    const box = $(".photos"); box.innerHTML = slot("img", "Prenda sola", true) + slot("ella", "En modelo mujer") + slot("el", "En modelo hombre");
+    const box = $(".photos"); box.innerHTML = slot("img", "Prenda (espalda)", true) + slot("frente", "Frente", true) + slot("ella", "En modelo mujer") + slot("el", "En modelo hombre");
     $$("[data-slot]").forEach(s => s.onclick = () => { slotActual = s.dataset.slot; $("#file").click(); });
     $$("[data-rm]").forEach(b => b.onclick = () => { p[b.dataset.rm] = ""; repintarFotos(); });
   };
@@ -415,7 +415,7 @@ function editorPrenda(v, id) {
   };
   const dup = $("#duplicar");
   if (dup) dup.onclick = () => {
-    const c = JSON.parse(JSON.stringify(orig)); c.id = uid(nombreLinea(c.line) + "-copia"); c.color = { es: "", en: "", pt: "" }; c.img = c.ella = c.el = ""; c.estado = "borrador"; c.destacado = false; c.orden = D.productos.length;
+    const c = JSON.parse(JSON.stringify(orig)); c.id = uid(nombreLinea(c.line) + "-copia"); c.color = { es: "", en: "", pt: "" }; c.img = c.frente = c.ella = c.el = ""; c.estado = "borrador"; c.destacado = false; c.orden = D.productos.length;
     c.tallas.forEach(t => { t.stock = null; t.sku = ""; });
     D.productos.push(c); cambio(); ir("prendas", c.id); toast("Copia creada: cambia el color y las fotos");
   };
@@ -521,7 +521,7 @@ function vTienda(v) {
       <label class="fld"><span>Tallas separadas por coma</span><input id="tSizes" value="${esc((c.sizes || []).join(", "))}" placeholder="XS, S, M, L, XL, XXL"><span class="help">Son las que se ponen solas al crear una prenda nueva.</span></label></div>
     <div class="savebar"><a class="btn-line" href="https://wa.me/${esc(c.whatsapp)}" target="_blank" rel="noopener">${ICON.wa}Probar WhatsApp</a><button class="btn-gold" id="tOk">Guardar</button></div>`;
   $("#tOk").onclick = () => {
-    const wa = $("#tWa").value.replace(/\D/g, ""); if (wa.length < 10) return toast("Revisa el número de WhatsApp (con código de país)", true);
+    let wa = $("#tWa").value.replace(/\D/g, ""); if (wa.length === 10) wa = "1" + wa; if (wa.length < 11) return toast("Revisa el número de WhatsApp (con código de país)", true);
     const sz = $("#tSizes").value.split(",").map(s => s.trim()).filter(Boolean); if (!sz.length) return toast("Escribe al menos una talla", true);
     Object.assign(c, { whatsapp: wa, currency: $("#tCur").value.trim().toUpperCase() || "USD", instagram: $("#tIg").value.trim().replace(/^@/, ""), tiktok: $("#tTt").value.trim().replace(/^@/, ""), sizes: sz });
     cambio(); toast("Datos guardados"); vTienda(v);

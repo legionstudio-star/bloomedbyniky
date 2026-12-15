@@ -617,3 +617,87 @@ body.turning .hanger { transition: opacity .7s, filter .7s; }
 .pc-badge.out { background: rgba(120, 30, 30, .8); color: #f6dede; }
 .size.off { opacity: .32; text-decoration: line-through; cursor: not-allowed; }
 #ppAdd:disabled, #ppBuy:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ===== AJUSTES 15-DIC (cambios pedidos por Niky + fotos reales) ===== */
+/* apertura: frase de la marca */
+.intro-tag { margin-top: 26px; font: 400 clamp(11px, 2.8vw, 14px)/1 var(--serif); letter-spacing: .34em; padding-left: .34em; text-transform: uppercase; color: #e6cf9c; opacity: 0; }
+.intro.play .intro-tag { animation: fillIn 1s 2.4s ease forwards; }
+
+/* portada: first drop + piezas disponibles */
+.drop { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 18px; font: 400 clamp(15px, 3.6vw, 20px)/1 var(--serif); letter-spacing: .3em; padding-left: .3em; text-transform: uppercase; opacity: 0; transition: opacity 1.2s 1s; }
+.drop i { width: clamp(36px, 12vw, 70px); height: 1px; background: linear-gradient(90deg, transparent, var(--g2)); }
+.drop i + span + i { background: linear-gradient(270deg, transparent, var(--g2)); }
+.drop-only { margin-top: 12px; font: italic 400 clamp(17px, 4vw, 21px)/1.2 var(--serif); opacity: 0; transition: opacity 1.2s 1.2s; }
+.hero.in .drop, .hero.in .drop-only { opacity: .94; }
+/* perchero limpio como en la referencia: barra dorada de lado a lado, sin ropero */
+.wardrobe { display: none; }
+.rail { background: linear-gradient(180deg, #f4dfae 0%, #c49a54 45%, #6e4f22 100%); height: 6px; box-shadow: 0 10px 22px rgba(0, 0, 0, .4), 0 0 18px rgba(214, 180, 111, .18); }
+.hanger { --hw: clamp(260px, 70vw, 440px); }
+.rack-info .dots { margin: 0 0 30px; }
+.feats { list-style: none; padding: 0 12px; display: grid; grid-template-columns: repeat(4, 1fr); max-width: 620px; margin: 0 auto; }
+.feats li { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 6px; font: 500 10px/1.35 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.feats li + li { border-left: 1px solid rgba(214, 180, 111, .45); }
+.feats svg { width: 30px; height: 30px; stroke-width: 1.1; }
+.hero-cta { width: min(430px, calc(100% - 52px)); margin-top: 30px; font-size: 13px; letter-spacing: .22em; border-radius: 3px; }
+.hero-cta svg { width: 18px; height: 18px; }
+.rack-drag { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 22px; font: 500 10.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; opacity: .85; }
+.rack-drag svg { width: 22px; height: 22px; color: var(--accent); }
+
+/* promesas: ícono | texto, como la referencia */
+.promise { align-items: center; gap: 0; padding: 30px clamp(22px, 6vw, 50px); }
+.promise svg { width: 34px; height: 34px; stroke-width: 1.2; margin: 0; }
+.promise > div { border-left: 1px solid var(--line); margin-left: 24px; padding-left: 24px; }
+.promise b { font-size: clamp(20px, 5vw, 24px); }
+
+/* colección: títulos con cursiva */
+h2 em, .season h2 em { font-style: italic; }
+.collection .sec-sub { font-size: 16px; }
+
+/* temporada: moño dorado */
+.bow { display: block; width: 150px; height: 34px; margin: 14px 0 4px; fill: none; stroke: #c9a15a; stroke-width: 1.6; }
+.season-copy .btn-gold::after { content: "→"; font-size: 16px; letter-spacing: 0; }
+
+/* nuestra historia */
+.story { text-align: center; padding: 100px 24px 110px; background: var(--bg); border-block: 1px solid var(--line2); }
+.story-head { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 18px; font: 600 clamp(14px, 3.6vw, 17px)/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--accent); }
+.story-head i { width: clamp(60px, 18vw, 130px); height: 1px; background: var(--g2); opacity: .8; }
+.story-text { max-width: 640px; margin: 30px auto 0; }
+.story-text p { font: 400 clamp(19px, 4.6vw, 23px)/1.5 var(--serif); }
+.story-text p + p { margin-top: 22px; }
+.story-verse { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 34px; font: 600 12px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--accent); }
+.story-verse i { width: clamp(60px, 18vw, 130px); height: 1px; background: var(--g2); opacity: .8; }
+
+/* comunidad: dos filas con ícono, usuario y botón Seguir */
+.community .sec-head .cross { margin-bottom: 4px; }
+.community .story-head { margin-top: 10px; }
+.com-sub { font: italic 400 clamp(17px, 4.2vw, 20px)/1.45 var(--serif); color: var(--ink2); margin-top: 16px; }
+.social-list { display: grid; gap: 18px; max-width: 620px; margin: 0 auto; }
+.social-row { display: flex; align-items: center; gap: 18px; padding: 22px clamp(16px, 4vw, 26px); border: 1px solid var(--line); background: var(--card); transition: border-color .4s, transform .4s var(--ease); }
+.social-row:hover { border-color: var(--g2); transform: translateY(-3px); }
+.sr-ico { display: grid; place-items: center; padding-right: 18px; border-right: 1px solid var(--line); color: var(--accent); }
+.sr-ico svg { width: 32px; height: 32px; stroke-width: 1.5; }
+.sr-txt { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sr-txt b { font: 600 clamp(15px, 4vw, 18px)/1.2 var(--sans); overflow-wrap: anywhere; }
+.sr-txt small { font: 500 10.5px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--ink2); }
+.sr-btn { flex: none; padding: 14px clamp(16px, 4vw, 26px); background: var(--gold); color: #15100a; font: 600 11px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
+
+/* ficha: "— EDICIÓN LIMITADA —" con líneas */
+.pp-info > .eyebrow { display: flex; align-items: center; gap: 18px; }
+.pp-info > .eyebrow::before, .pp-info > .eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--g2); opacity: .7; }
+.pp-info > .eyebrow:empty { display: none; }
+.view-toggle { position: static; transform: none; width: max-content; margin: 0 auto 6px; background: transparent; backdrop-filter: none; gap: 6px; }
+.view-toggle button { color: var(--ink2); padding: 12px 20px; }
+.pp-media { padding-bottom: 14px; }
+
+@media (max-width: 380px) {
+  .feats li { font-size: 9px; letter-spacing: .08em; }
+  .sr-btn { padding: 12px 12px; letter-spacing: .14em; }
+}
+@media (max-width: 520px) {
+  .story-head { gap: 14px; font-size: 13px; letter-spacing: .24em; }
+  .story-head i, .story-verse i { width: 44px; }
+  body[data-season="navidad"] .season-img { object-position: center 18%; }
+}
+.story-head span { white-space: nowrap; }
+.model-pick[hidden] { display: none; }
+@media (min-width: 900px) { body[data-season="navidad"] .season-img { object-position: 35% 6%; } }

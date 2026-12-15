@@ -203,7 +203,8 @@ details.more[open] summary { margin-bottom: 14px; }
 details.more .form { grid-template-columns: 1fr 1fr; }
 
 /* fotos */
-.photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 640px) { .photos { grid-template-columns: 1fr 1fr; } }
 .slot { position: relative; display: grid; gap: 8px; text-align: center; }
 .slot-box { position: relative; aspect-ratio: 4 / 5; border-radius: 12px; border: 1px dashed var(--line); background: var(--bg2); overflow: hidden; display: grid; place-items: center; color: var(--ink3); font-size: 12px; cursor: pointer; transition: border-color .25s; }
 .slot-box:hover { border-color: var(--g2); color: var(--g2); }
@@ -272,4 +273,4 @@ details.more .form { grid-template-columns: 1fr 1fr; }
   .table.resp tr { display: grid; grid-template-columns: 1fr auto; padding: 10px 0; border-top: 1px solid var(--line2); }
   .table.resp td { border: 0; padding: 2px 0; }
 }
-@media (max-width: 380px) { .stat b { font-size: 24px; } .photos { grid-template-columns: 1fr 1fr 1fr; } }
+@media (max-width: 380px) { .stat b { font-size: 24px; } .photos { grid-template-columns: 1fr 1fr; } }
