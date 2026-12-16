@@ -24,22 +24,22 @@ window.PRODUCTS = [
   {
     id: "notluck-lightblue", line: "notluck", type: "hoodie", price: 80, badge: "limited",
     color: { es: "Azul claro", en: "Light Blue", pt: "Azul-claro" }, swatch: "#455b84",
-    img: "img/real/percha-blue.webp", frente: "img/real/hoodie-blue-front.webp", ella: "", el: "",
+    img: "img/real/percha-blue.webp", frente: "img/real/hoodie-blue-front.webp", ella: "img/real/modelo-blue.webp", el: "",
   },
   {
     id: "notluck-coffee", line: "notluck", type: "hoodie", price: 80, badge: "limited",
     color: { es: "Café", en: "Coffee Brown", pt: "Café" }, swatch: "#8d7850",
-    img: "img/real/percha-coffee.webp", frente: "img/real/hoodie-coffee-front.webp", ella: "", el: "",
+    img: "img/real/percha-coffee.webp", frente: "img/real/hoodie-coffee-front.webp", ella: "img/real/modelo-coffee.webp", el: "",
   },
   {
     id: "notluck-green", line: "notluck", type: "hoodie", price: 80, badge: "limited",
     color: { es: "Verde oscuro", en: "Dark Green", pt: "Verde-escuro" }, swatch: "#548374",
-    img: "img/real/percha-green.webp", frente: "img/real/hoodie-green-front.webp", ella: "", el: "",
+    img: "img/real/percha-green.webp", frente: "img/real/hoodie-green-front.webp", ella: "img/real/modelo-green.webp", el: "",
   },
   {
     id: "notluck-pink", line: "notluck", type: "hoodie", price: 80, badge: "limited",
     color: { es: "Rosado", en: "Pink", pt: "Rosa" }, swatch: "#e35f77",
-    img: "img/real/percha-pink.webp", frente: "img/real/hoodie-pink-front.webp", ella: "", el: "",
+    img: "img/real/percha-pink.webp", frente: "img/real/hoodie-pink-front.webp", ella: "img/real/modelo-pink.webp", el: "",
   },
 ];
 
@@ -47,6 +47,9 @@ window.PRODUCTS = [
 window.LOOKBOOK = [1, 2, 3, 10, 4, 7, 9, 5, 6, 8].map(function (n) {
   return { img: "img/real/modelo-black-" + (n < 10 ? "0" : "") + n + ".webp", prod: "notluck-black" };
 });
+/* Los demás colores puestos en la misma modelo (hechos con Gemini a partir de las fotos reales, 15-dic) */
+window.LOOKBOOK.splice(2, 0, { img: "img/real/modelo-pink.webp", prod: "notluck-pink" }, { img: "img/real/modelo-blue.webp", prod: "notluck-lightblue" });
+window.LOOKBOOK.splice(6, 0, { img: "img/real/modelo-green.webp", prod: "notluck-green" }, { img: "img/real/modelo-coffee.webp", prod: "notluck-coffee" });
 
 window.LINES = {
   notluck: {
