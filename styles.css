@@ -535,8 +535,8 @@ body[data-season="navidad"] .season-copy .eyebrow::before, body[data-season="nue
 .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
 @keyframes blink { 50% { opacity: .2; } }
 @keyframes pop { from { opacity: 0; transform: translateY(8px); } }
-.bot-quick { display: flex; gap: 8px; overflow-x: auto; padding: 0 14px 10px; scrollbar-width: none; }
-.bot-quick button { flex: none; padding: 9px 13px; border: 1px solid var(--line2); font-size: 12.5px; white-space: nowrap; transition: border-color .3s; }
+.bot-quick { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 14px 10px; }
+.bot-quick button { flex: none; padding: 8px 12px; border: 1px solid var(--line2); font-size: 12.5px; white-space: nowrap; transition: border-color .3s; }
 .bot-quick button:hover { border-color: var(--g2); }
 .bot-input { display: flex; border-top: 1px solid var(--line2); }
 .bot-input input { flex: 1; min-width: 0; padding: 16px 14px; background: transparent; border: 0; color: var(--ink); font-size: 15px; outline: none; }
@@ -709,3 +709,48 @@ h2 em, .season h2 em { font-style: italic; }
   .pp-stage img.garment { padding: 7% 10% 4%; }
   .view-toggle { flex: none; margin-top: 10px; }
 }
+
+/* ===== AUDITORÍA 16-DIC: nada cortado en celulares pequeños ===== */
+@media (max-width: 420px) {
+  .bar { padding: 0 6px; }
+  .bar-r .icon-btn, .bar-l .icon-btn { width: 38px; height: 38px; }
+  .lang-btn { padding: 0 6px; }
+  .wm-main { font-size: 21px; letter-spacing: .3em; padding-left: .3em; }
+  .wm-script { font-size: 17px; }
+  .view-toggle { max-width: calc(100% - 16px); flex-wrap: wrap; justify-content: center; }
+  .view-toggle button { padding: 11px 12px; letter-spacing: .12em; }
+}
+@media (max-width: 340px) {
+  .wm-main { font-size: 18px; }
+  .view-toggle button { padding: 10px 9px; letter-spacing: .08em; }
+}
+
+/* ===== PERCHERO 16-DIC (pedido de Niky): hoodie en gancho de madera real, gancho fijo en el tubo,
+   la del centro es tela en 3D (cloth.js) ===== */
+.hanger { --hk: .024; top: calc(17px - var(--hw) * var(--hk)); transform-origin: 50% calc(var(--hw) * var(--hk)); animation: none !important; }
+.hanger.center { cursor: grab; touch-action: pan-y; }
+.hanger img.h-front { transition: opacity .35s; }
+.rack-track:has(.cloth.on) .hanger.center img.h-front { opacity: 0; }
+.cloth { --hw: clamp(260px, 70vw, 440px); position: absolute; left: 50%; z-index: 12; pointer-events: none;
+  width: calc(var(--hw) * 1.7); margin-left: calc(var(--hw) * -.85); top: calc(17px - var(--hw) * .024);
+  height: calc(var(--hw) * var(--ar, 1.2) * 1.18); opacity: 0; transition: opacity .35s;
+  filter: drop-shadow(0 30px 26px rgba(0, 0, 0, .42)); }
+.cloth.on { opacity: 1; }
+[data-theme="light"] .cloth { filter: drop-shadow(0 26px 22px rgba(60, 40, 20, .22)); }
+/* título como la referencia de Niky: LIMITED / COLLECTION */
+.limited > span { text-transform: uppercase; letter-spacing: .05em; }
+.limited small { text-transform: uppercase; }
+
+/* 16-DIC: arte de apertura de Niky (logo dorado ancho sobre satén) */
+.intro-art { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; overflow: hidden; opacity: 0; transform: scale(1.06); transition: opacity 1.2s ease, transform 3.6s var(--ease); }
+.intro.play .intro-art { opacity: 1; transform: none; }
+.intro-art img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 45%; -webkit-mask-image: linear-gradient(180deg, transparent 4%, #000 20%, #000 80%, transparent 96%); mask-image: linear-gradient(180deg, transparent 4%, #000 20%, #000 80%, transparent 96%); }
+.intro-sheen { position: absolute; inset: -20%; background: linear-gradient(105deg, transparent 40%, rgba(255, 236, 190, .28) 50%, transparent 60%); transform: translateX(-70%); pointer-events: none; mix-blend-mode: screen; }
+.intro.play .intro-sheen { animation: introSheen 2.4s 1s var(--ease) forwards; }
+@keyframes introSheen { to { transform: translateX(70%); } }
+@media (min-aspect-ratio: 4/5) {
+  .intro-art img { left: 50%; width: calc(100vh * 1111 / 1822); transform: translateX(-50%); object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+}
+.intro.has-art .intro-logo { display: none; }
+.intro.open .intro-art { opacity: 0; transition: opacity .45s; }
+.intro.has-art .intro-dust { z-index: 3; }
