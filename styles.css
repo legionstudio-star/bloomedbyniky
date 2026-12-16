@@ -701,3 +701,11 @@ h2 em, .season h2 em { font-style: italic; }
 .story-head span { white-space: nowrap; }
 .model-pick[hidden] { display: none; }
 @media (min-width: 900px) { body[data-season="navidad"] .season-img { object-position: 35% 6%; } }
+/* ficha en computador: la foto cabe entera y el selector Prenda/Frente/Mujer siempre se ve */
+@media (min-width: 920px) {
+  .product-panel { height: min(90vh, 860px); }
+  .pp-media { display: flex; flex-direction: column; min-height: 0; padding: 0 0 18px; }
+  .pp-stage { flex: 1; min-height: 0; height: auto; }
+  .pp-stage img.garment { padding: 7% 10% 4%; }
+  .view-toggle { flex: none; margin-top: 10px; }
+}
