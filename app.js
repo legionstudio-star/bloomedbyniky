@@ -149,7 +149,7 @@
       c.innerHTML =
         '<div class="pc-media">' +
           (badgeTxt(p) ? '<span class="pc-badge' + (agotado(p) ? " out" : "") + '">' + badgeTxt(p) + "</span>" : "") +
-          '<img class="pc-garment" src="' + p.img + '" alt="' + BN.pname(p) + " " + BN.cname(p) + '" loading="lazy">' +
+          '<img class="pc-garment" src="' + BN.foto(p) + '" alt="' + BN.pname(p) + " " + BN.cname(p) + '" loading="lazy">' +
           '<span class="pc-quick">' + t("hero.view") + "</span>" +
         "</div>" +
         '<div class="pc-body"><div><h3>' + BN.pname(p) + "</h3><p>" + BN.cname(p) + "</p></div>" +
@@ -197,7 +197,7 @@
     var p = BN.product(id); if (!p) return;
     if (!keepSize) size = null;
     cur = p; view = startView || (keepSize ? view : "garment");
-    var views = [["garment", p.img, t("pp.garment")]];
+    var views = [["garment", BN.foto(p), t("pp.garment")]];
     if (p.frente) views.push(["frente", p.frente, t("pp.front")]);
     if (p.ella) views.push(["ella", p.ella, t("pp.her")]);
     if (p.el) views.push(["el", p.el, t("pp.him")]);

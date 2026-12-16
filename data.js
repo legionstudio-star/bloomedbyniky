@@ -19,27 +19,27 @@ window.PRODUCTS = [
   {
     id: "notluck-black", line: "notluck", type: "hoodie", price: 80, badge: "limited",
     color: { es: "Negro", en: "Black", pt: "Preto" }, swatch: "#26252c",
-    img: "img/real/percha-black.webp", frente: "img/real/hoodie-black-front.webp", ella: "img/real/modelo-black-01.webp", el: "",
+    img: "img/real/percha-black.webp", frente: "img/real/hoodie-black-front.webp", ella: "img/real/modelo-black-01.webp", el: "img/real/hombre-black.webp",
   },
   {
     id: "notluck-lightblue", line: "notluck", type: "hoodie", price: 80, badge: "limited",
     color: { es: "Azul claro", en: "Light Blue", pt: "Azul-claro" }, swatch: "#455b84",
-    img: "img/real/percha-blue.webp", frente: "img/real/hoodie-blue-front.webp", ella: "img/real/modelo-blue.webp", el: "",
+    img: "img/real/percha-blue.webp", frente: "img/real/hoodie-blue-front.webp", ella: "img/real/modelo-blue.webp", el: "img/real/hombre-blue.webp",
   },
   {
     id: "notluck-coffee", line: "notluck", type: "hoodie", price: 80, badge: "limited",
     color: { es: "Café", en: "Coffee Brown", pt: "Café" }, swatch: "#8d7850",
-    img: "img/real/percha-coffee.webp", frente: "img/real/hoodie-coffee-front.webp", ella: "img/real/modelo-coffee.webp", el: "",
+    img: "img/real/percha-coffee.webp", frente: "img/real/hoodie-coffee-front.webp", ella: "img/real/modelo-coffee.webp", el: "img/real/hombre-coffee.webp",
   },
   {
     id: "notluck-green", line: "notluck", type: "hoodie", price: 80, badge: "limited",
     color: { es: "Verde oscuro", en: "Dark Green", pt: "Verde-escuro" }, swatch: "#548374",
-    img: "img/real/percha-green.webp", frente: "img/real/hoodie-green-front.webp", ella: "img/real/modelo-green.webp", el: "",
+    img: "img/real/percha-green.webp", frente: "img/real/hoodie-green-front.webp", ella: "img/real/modelo-green.webp", el: "img/real/hombre-green.webp",
   },
   {
     id: "notluck-pink", line: "notluck", type: "hoodie", price: 80, badge: "limited",
     color: { es: "Rosado", en: "Pink", pt: "Rosa" }, swatch: "#e35f77",
-    img: "img/real/percha-pink.webp", frente: "img/real/hoodie-pink-front.webp", ella: "img/real/modelo-pink.webp", el: "",
+    img: "img/real/percha-pink.webp", frente: "img/real/hoodie-pink-front.webp", ella: "img/real/modelo-pink.webp", el: "img/real/hombre-pink.webp",
   },
 ];
 
@@ -50,6 +50,10 @@ window.LOOKBOOK = [1, 2, 3, 10, 4, 7, 9, 5, 6, 8].map(function (n) {
 /* Los demás colores puestos en la misma modelo (hechos con Gemini a partir de las fotos reales, 15-dic) */
 window.LOOKBOOK.splice(2, 0, { img: "img/real/modelo-pink.webp", prod: "notluck-pink" }, { img: "img/real/modelo-blue.webp", prod: "notluck-lightblue" });
 window.LOOKBOOK.splice(6, 0, { img: "img/real/modelo-green.webp", prod: "notluck-green" }, { img: "img/real/modelo-coffee.webp", prod: "notluck-coffee" });
+/* Modelo hombre, mismos 5 colores (Gemini, 16-dic) */
+[["black","notluck-black",1],["pink","notluck-pink",4],["blue","notluck-lightblue",7],["green","notluck-green",10],["coffee","notluck-coffee",13]].forEach(function (h) {
+  window.LOOKBOOK.splice(h[2], 0, { img: "img/real/hombre-" + h[0] + ".webp", prod: h[1] });
+});
 
 window.LINES = {
   notluck: {

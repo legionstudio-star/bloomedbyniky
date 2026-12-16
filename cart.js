@@ -15,7 +15,7 @@
     cart.forEach(function (l, i) {
       var p = BN.product(l.id), d = document.createElement("article"); d.className = "bline";
       d.innerHTML =
-        '<a class="bl-img" href="index.html?intro=0#coleccion"><img src="' + p.img + '" alt=""></a>' +
+        '<a class="bl-img" href="index.html?intro=0#coleccion"><img src="' + BN.foto(p) + '" alt=""></a>' +
         '<div class="bl-info"><h3>' + BN.pname(p) + "</h3>" +
           '<p class="bl-meta"><i style="background:' + p.swatch + '"></i>' + BN.cname(p) + "</p>" +
           '<div class="bl-ctrl">' +
@@ -39,14 +39,14 @@
       });
       box.appendChild(d);
     });
-    $("#sumThumbs").innerHTML = cart.map(function (l) { var p = BN.product(l.id); return '<span><img src="' + p.img + '" alt="">' + (l.qty > 1 ? "<b>" + l.qty + "</b>" : "") + "</span>"; }).join("");
+    $("#sumThumbs").innerHTML = cart.map(function (l) { var p = BN.product(l.id); return '<span><img src="' + BN.foto(p) + '" alt="">' + (l.qty > 1 ? "<b>" + l.qty + "</b>" : "") + "</span>"; }).join("");
     var tot = BN.money(BN.total()) + " " + C.currency;
     $("#sumSub").textContent = tot; $("#sumTotal").textContent = tot;
     steps();
   }
   function renderSuggest() {
     $("#suggest").innerHTML = P.slice(0, 3).map(function (p) {
-      return '<a class="sg" href="index.html?intro=0#coleccion"><span><img src="' + p.img + '" alt=""></span><b>' + BN.pname(p) + "</b><em>" + BN.cname(p) + " · " + BN.money(p.price) + "</em></a>";
+      return '<a class="sg" href="index.html?intro=0#coleccion"><span><img src="' + BN.foto(p) + '" alt=""></span><b>' + BN.pname(p) + "</b><em>" + BN.cname(p) + " · " + BN.money(p.price) + "</em></a>";
     }).join("");
   }
   function steps() {

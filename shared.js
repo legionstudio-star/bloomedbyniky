@@ -31,6 +31,13 @@
     if (txt.indexOf("*") < 0) { el.textContent = txt; return; }
     el.innerHTML = txt.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }).replace(/\*([^*]+)\*/g, "<em>$1</em>");
   };
+  /* foto de la prenda SIN gancho (el gancho solo va en el perchero de la portada) */
+  BN.foto = function (p) {
+    if (!p) return "";
+    if (p.espalda) return p.espalda;
+    var m = /img\/real\/percha-([a-z]+)\.webp/.exec(p.img || "");
+    return m ? "img/real/hoodie-" + m[1] + "-back.webp" : p.img;
+  };
   BN.applyLang = function () {
     document.documentElement.lang = BN.lang;
     $$("[data-i18n]").forEach(function (el) { BN.rich(el, BN.t(el.dataset.i18n)); });
