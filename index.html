@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Pinyon+Script&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.dataset.theme = localStorage.getItem("bn-theme") || "dark";</script>
-<link rel="stylesheet" href="styles.css?v=22">
+<link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body data-page="home">
 
@@ -21,7 +21,7 @@
   <div class="intro-glow"></div>
   <div class="intro-dust" id="introDust"></div>
   <div class="curtain l"></div><div class="curtain r"></div>
-  <div class="intro-art" aria-hidden="true"><img src="img/marca/inicio-logo.webp?v=22" alt="" fetchpriority="high"><i class="intro-sheen"></i></div>
+  <div class="intro-art" aria-hidden="true"><img src="img/marca/inicio-logo.webp?v=23" alt="" fetchpriority="high"><i class="intro-sheen"></i></div>
   <div class="intro-logo">
     <svg class="mono" viewBox="0 0 300 230" aria-hidden="true">
       <defs>
@@ -122,8 +122,14 @@
 
   <!-- Lookbook -->
   <section class="lookbook" id="lookbook">
-    <div class="sec-head rv"><p class="eyebrow" data-i18n="look.eyebrow"></p><h2 data-i18n="look.title"></h2></div>
-    <div class="look-track" id="lookTrack"></div>
+    <div class="stl-head rv"><h2 data-i18n="look.stl"></h2><p data-i18n="look.hint"></p></div>
+    <div class="stl" id="lookStage" tabindex="0" aria-roledescription="carousel">
+      <div class="stl-floor" aria-hidden="true"></div>
+      <div class="stl-track" id="lookTrack"></div>
+      <button class="stl-arrow prev" id="lookPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
+      <button class="stl-arrow next" id="lookNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <div class="stl-bar" id="lookBar"></div>
   </section>
 
   <!-- Nuestra historia -->
@@ -202,9 +208,9 @@
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=22"></script>
-<script src="i18n.js?v=22"></script>
-<script src="cloth.js?v=22"></script>
-<script src="remoto.js?v=22" data-next="shared.js?v=22,app.js?v=22"></script>
+<script src="data.js?v=23"></script>
+<script src="i18n.js?v=23"></script>
+<script src="cloth.js?v=23"></script>
+<script src="remoto.js?v=23" data-next="shared.js?v=23,app.js?v=23"></script>
 </body>
 </html>

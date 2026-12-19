@@ -43,17 +43,13 @@ window.PRODUCTS = [
   },
 ];
 
-/* Lookbook: fotos reales de la modelo (12-dic). prod = prenda que se abre al tocarla. */
-window.LOOKBOOK = [1, 2, 3, 10, 4, 7, 9, 5, 6, 8].map(function (n) {
-  return { img: "img/real/modelo-black-" + (n < 10 ? "0" : "") + n + ".webp", prod: "notluck-black" };
-});
-/* Los demás colores puestos en la misma modelo (hechos con Gemini a partir de las fotos reales, 15-dic) */
-window.LOOKBOOK.splice(2, 0, { img: "img/real/modelo-pink.webp", prod: "notluck-pink" }, { img: "img/real/modelo-blue.webp", prod: "notluck-lightblue" });
-window.LOOKBOOK.splice(6, 0, { img: "img/real/modelo-green.webp", prod: "notluck-green" }, { img: "img/real/modelo-coffee.webp", prod: "notluck-coffee" });
-/* Modelo hombre, mismos 5 colores (Gemini, 16-dic) */
-[["black","notluck-black",1],["pink","notluck-pink",4],["blue","notluck-lightblue",7],["green","notluck-green",10],["coffee","notluck-coffee",13]].forEach(function (h) {
-  window.LOOKBOOK.splice(h[2], 0, { img: "img/real/hombre-" + h[0] + ".webp", prod: h[1] });
-});
+/* Lookbook "Shop the Look" (18-dic): modelos recortados sin fondo (img/look, _look_recorte.py). prod = prenda que se abre. */
+window.LOOKBOOK = [
+  ["modelo-black-02", "notluck-black"], ["hombre-black", "notluck-black"], ["modelo-pink", "notluck-pink"],
+  ["modelo-black-09", "notluck-black"], ["hombre-blue", "notluck-lightblue"], ["modelo-green", "notluck-green"],
+  ["modelo-black-01", "notluck-black"], ["hombre-coffee", "notluck-coffee"], ["modelo-blue", "notluck-lightblue"],
+  ["modelo-black-03", "notluck-black"], ["hombre-pink", "notluck-pink"], ["modelo-coffee", "notluck-coffee"],
+].map(function (x) { return { img: "img/look/" + x[0] + ".webp", prod: x[1] }; });
 
 window.LINES = {
   notluck: {

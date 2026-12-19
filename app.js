@@ -134,22 +134,106 @@
     b.addEventListener("click", function () { filter = b.dataset.filter; $$("#filters .tab").forEach(function (x) { x.classList.toggle("on", x === b); }); renderGrid(); });
   });
 
-  /* ---------- lookbook ---------- */
+  /* ---------- lookbook: "Shop the Look" (fila de modelos con profundidad, 18-dic) ---------- */
+  var LK = { items: [], pos: 0, target: 0, raf: 0, drag: null, auto: 0 };
   function renderLook() {
-    var tr = $("#lookTrack"); tr.innerHTML = "";
+    var tr = $("#lookTrack"), bar = $("#lookBar"); tr.innerHTML = ""; bar.innerHTML = "";
     var list = window.LOOKBOOK && window.LOOKBOOK.length ? window.LOOKBOOK.slice() : [];
-    if (!list.length) P.forEach(function (p) { ["ella", "el"].forEach(function (v) { if (p[v]) list.push({ img: p[v], prod: p.id }); }); });
+    LK.items = [];
     list.forEach(function (it) {
       var p = BN.product(it.prod); if (!p) return;
-      var a = document.createElement("figure"); a.className = "look rv";
-      a.innerHTML = '<img src="' + it.img + '" alt="' + BN.pname(p) + '" loading="lazy"><figcaption><span>' + BN.cname(p) + "</span><b>" + BN.pname(p) + "</b>" +
-        '<button class="look-btn">' + t("look.shop") + ' <svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></button></figcaption>';
-      a.addEventListener("click", function () { openProduct(p.id); });
-      tr.appendChild(a);
+      var i = LK.items.length;
+      var f = document.createElement("figure"); f.className = "stl-item";
+      f.innerHTML = '<span class="stl-shadow"></span><img src="' + it.img + '" alt="' + BN.pname(p) + " · " + BN.cname(p) + '" draggable="false"' + (i > 3 ? ' loading="lazy"' : "") + ">" +
+        '<button class="stl-tag" tabindex="-1"><i></i>' + t("look.tag") + " · " + BN.cname(p) + "</button>";
+      f.addEventListener("click", function () {
+        if (LK.moved) return;
+        if (Math.round(LK.target) === i) openProduct(p.id, "garment"); else lookGo(i);
+      });
+      tr.appendChild(f);
+      var s = document.createElement("button"); s.className = "stl-seg";
+      s.innerHTML = "<span>" + (i < 9 ? "0" : "") + (i + 1) + "</span><i></i>";
+      s.setAttribute("aria-label", BN.cname(p) + " " + (i + 1));
+      s.addEventListener("click", function () { lookGo(i); });
+      bar.appendChild(s);
+      LK.items.push({ el: f, seg: s, p: p });
     });
-    $("#lookbook").hidden = !list.length;
-    BN.reveal(tr);
+    $("#lookbook").hidden = !LK.items.length;
+    LK.target = Math.min(Math.round(LK.target), LK.items.length - 1); LK.pos = LK.target;
+    lookPaint();
   }
+  function lookGo(i) {
+    var n = LK.items.length; if (!n) return;
+    LK.target = Math.max(0, Math.min(n - 1, i)); lookLoop();
+  }
+  function lookLoop() {
+    if (LK.raf) return;
+    (function step() {
+      if (!LK.drag) LK.pos += (LK.target - LK.pos) * .14;
+      if (!LK.drag && Math.abs(LK.target - LK.pos) < .001) LK.pos = LK.target;
+      lookPaint();
+      LK.raf = (LK.drag || LK.pos !== LK.target) ? requestAnimationFrame(step) : 0;
+    })();
+  }
+  function lookGap() { var w = $("#lookStage").clientWidth; return w < 700 ? w * .4 : Math.min(w * .235, 330); }
+  function lookPaint() {
+    var w = $("#lookStage").clientWidth, mob = w < 700, gap = lookGap();
+    LK.items.forEach(function (it, i) {
+      var d = i - LK.pos, a = Math.abs(d);
+      var sc = Math.max(.42, 1 - a * (mob ? .24 : .17));
+      var x = Math.sign(d) * (a <= 1 ? a * gap : gap + (a - 1) * gap * .7);
+      var st = it.el.style;
+      st.transform = "translateX(calc(-50% + " + x.toFixed(1) + "px)) scale(" + sc.toFixed(3) + ")";
+      st.opacity = a > 3.6 ? 0 : Math.max(0, 1 - Math.max(0, a - .6) * .3).toFixed(3);
+      st.filter = a < .05 ? "none" : "blur(" + Math.min(6, a * 2.2).toFixed(1) + "px) saturate(" + Math.max(.55, 1 - a * .15).toFixed(2) + ")";
+      st.zIndex = 100 - Math.round(a * 10);
+      st.visibility = a > 3.8 ? "hidden" : "visible";
+      it.el.classList.toggle("on", a < .5);
+      it.seg.classList.toggle("on", Math.round(LK.pos) === i);
+      it.seg.classList.toggle("past", i < Math.round(LK.pos));
+    });
+  }
+  (function lookInput() {
+    var st = $("#lookStage");
+    $("#lookPrev").addEventListener("click", function (e) { e.stopPropagation(); lookGo(Math.round(LK.target) - 1); });
+    $("#lookNext").addEventListener("click", function (e) { e.stopPropagation(); lookGo(Math.round(LK.target) + 1); });
+    st.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { lookGo(Math.round(LK.target) + 1); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { lookGo(Math.round(LK.target) - 1); e.preventDefault(); }
+      if (e.key === "Enter" && LK.items[Math.round(LK.target)]) openProduct(LK.items[Math.round(LK.target)].p.id, "garment");
+    });
+    st.addEventListener("pointerdown", function (e) {
+      if (e.button || e.target.closest(".stl-arrow")) return;
+      LK.drag = { x: e.clientX, y: e.clientY, p: LK.pos, axis: 0 }; LK.moved = false;
+    });
+    window.addEventListener("pointermove", function (e) {
+      var d = LK.drag; if (!d) return;
+      var dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (!d.axis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) d.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      if (d.axis === "y") { LK.drag = null; return; }
+      if (d.axis !== "x") return;
+      LK.moved = true;
+      var gap = lookGap();
+      var n = LK.items.length;
+      LK.pos = Math.max(-.35, Math.min(n - .65, d.p - dx / gap));
+      LK.target = LK.pos; lookLoop();
+    });
+    function end() {
+      if (!LK.drag) return; LK.drag = null;
+      lookGo(Math.round(LK.pos));
+      setTimeout(function () { LK.moved = false; }, 0);
+    }
+    window.addEventListener("pointerup", end); window.addEventListener("pointercancel", end);
+    /* rueda/trackpad horizontal en computador */
+    var wh = 0, wt = 0;
+    st.addEventListener("wheel", function (e) {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); wh += e.deltaX; clearTimeout(wt);
+      if (Math.abs(wh) > 60) { lookGo(Math.round(LK.target) + (wh > 0 ? 1 : -1)); wh = 0; }
+      wt = setTimeout(function () { wh = 0; }, 160);
+    }, { passive: false });
+    window.addEventListener("resize", lookPaint);
+  })();
 
   /* ---------- temporada ---------- */
   function renderSeason() {
